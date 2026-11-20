@@ -1,0 +1,39 @@
+{
+ "A_fast_seg32": {
+  "kwargs": {
+   "fast_embeddings": true,
+   "segmentation_batch_size": 32
+  },
+  "seconds": 33.0,
+  "md5": "2ab04c05d8a9160a62bf31e45a0dee07",
+  "lines": 2616,
+  "identical_to_stock": true,
+  "lines_differing": 0,
+  "speakers": 14
+ },
+ "B_legacy_seg128": {
+  "kwargs": {
+   "fast_embeddings": false,
+   "segmentation_batch_size": 128
+  },
+  "seconds": 65.4,
+  "md5": "148952f8535b8026e8963a226cbfb58a",
+  "lines": 2616,
+  "identical_to_stock": false,
+  "lines_differing": 2,
+  "speakers": 14
+ },
+ "C_legacy_seg32": {
+  "kwargs": {
+   "fast_embeddings": false,
+   "segmentation_batch_size": 32
+  },
+  "seconds": 66.9,
+  "md5": "2ab04c05d8a9160a62bf31e45a0dee07",
+  "lines": 2616,
+  "identical_to_stock": true,
+  "lines_differing": 0,
+  "speakers": 14
+ },
+ "stock_md5": "2ab04c05d8a9160a62bf31e45a0dee07"
+}

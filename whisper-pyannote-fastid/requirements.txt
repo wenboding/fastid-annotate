@@ -1,0 +1,42 @@
+# Environment A — pipeline, scorer, whisperX baselines. Exact versions of the validated environment
+# (Python 3.11.2, Windows 11, RTX 5090, CUDA 12.8). Install the PyTorch stack first:
+#   pip install torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cu128
+# then this file, then the diarization fork (sibling repo, branch release/v1):
+#   pip install -r ../pyannote-audio-fastid/requirements.txt && pip install --no-deps -e ../pyannote-audio-fastid
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0+cu128
+torchaudio==2.8.0+cu128
+torchcodec==0.7.0
+
+# ASR
+faster-whisper==1.2.1
+ctranslate2==4.8.1
+onnxruntime==1.29.0            # silero VAD inside faster-whisper
+av==18.1.0
+tokenizers==0.22.2
+tqdm==4.70.0
+
+# audio / numerics
+numpy==2.4.6
+scipy==1.17.1
+soundfile==0.14.0
+PyYAML==6.0.3
+
+# scorer (wpf/eval)
+kaldialign==0.12.0             # token edit distance / alignment
+opencc-python-reimplemented==0.1.7   # Traditional -> Simplified (pure Python)
+regex==2026.7.19
+
+# tests
+pytest==9.1.1
+
+# data preparation (scripts/data/): optional; textgrid_to_rttm falls back to a built-in parser (identical RTTMs on AliMeeting Eval)
+TextGrid==1.6.1
+
+# --- optional: whisperX baselines (whisperx-pyannote31 / whisperx-community1) ---
+# whisperx==3.8.6              # pulls transformers==4.57.6, nltk==3.10.3, pandas==3.0.5, omegaconf==2.3.1,
+#                              # torchvision==0.23.0+cu128; models: pyannote/speaker-diarization-3.1 (gated),
+#                              # wav2vec2 alignment models (jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn, WAV2VEC2_ASR_BASE_960H)
+
+# --- Environment B (DiariZen + Paraformer baselines) is separate: scripts/setup_venv_baselines.sh,
+#     frozen in docs/venv_baselines_freeze.txt. Never install it into this environment.

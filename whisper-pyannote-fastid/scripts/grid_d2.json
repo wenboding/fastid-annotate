@@ -1,0 +1,60 @@
+{
+ "title": "D2 clip grid (SpeakerLM-comparable 40-50 s protocol) + D1 whole-meeting addenda - summary",
+ "notes": [
+  "Clips = frozen B3 manifests `data/_p10/clips/<corpus>_<subset>.clips.jsonl` (335 / 855 / 1010 clips), mode `no-regist`, language zh, every system unconstrained. Each clip is an independent recording (diarization + ASR + attribution per clip); CER / cpCER pooled = sum of edits / sum of clip reference tokens (80 701 / 207 663 / 179 921); 6 AISHELL-4 clips without reference tokens are excluded by the scorer and counted.",
+  "DER on clips = `wpf.eval.der` (pyannote.metrics DiarizationErrorRate, collar 0, overlap scored, clip UEM; validated bit-equal to the harness scorer on whole meetings), pooled = sum of errors / sum of clip reference speech (clips without reference speech add their false alarm); exact count = share of clips with n_hyp == n_ref (reference speakers = labels of the clip RTTM).",
+  "Views: words for ours-wordassign and whisperX (whisperX segments view in `scores_segments.json`), segments for the cascades. Cascades use `--merge-gap 1.0` and reuse the clip diarization of `ours-wordassign` (fork fast+E, the RTTMs in its `sdr/`) or of DiariZen v2 on the clip wavs.",
+  "D1 addenda (whole meetings): `ours-segasr-whisper` on AliMeeting Test and AISHELL-4 test (fork RTTMs of `20260930-1004_p10_fork_alimeeting_test` / `20260930-1008_p10_fork_aishell4_test`), harness DER.",
+  "**No timing numbers** (accuracy runs)."
+ ],
+ "crosscheck_with": ["_grid_d1_status.json"],
+ "context_md": [
+  "## Context: SpeakerLM-reported numbers (reported, their protocol)",
+  "",
+  "Quoted for orientation only: SpeakerLM's clips, segmentation, text normalisation and model versions differ from ours, so differences are not a like-for-like comparison.",
+  "",
+  "| reported system | AliMeeting-Eval | AISHELL4-Eval |",
+  "|---|---|---|",
+  "| cascades, CER | 21.30 | |",
+  "| 3D-Speaker + Paraformer, cpCER | 24.94 | |",
+  "| Pyannote3.1 + Paraformer, cpCER | 24.45 | 28.22 |",
+  "| DiariZen-base, cpCER | 23.97 | |",
+  "| DiariZen-large, cpCER | 23.20 | 25.78 |",
+  "| SpeakerLM, cpCER | 16.05 | |",
+  "",
+  "## D3 clip registration",
+  "",
+  "Clip registration cells (Match-/Over-Regist on the `ours-wordassign` clip outputs, CPU reuse) are run by `scripts/run_grid_d3.py` (triggered by the command cells of this grid); status and saCER table: `experiments/_grid_d3_status.md` / `_grid_d3_status.json`."
+ ],
+ "cells": [
+  {"system": "ours-wordassign", "corpus": "alimeeting", "subset": "eval", "clips": true, "purpose": "D2 a: ours word-assignment on clips (its sdr/<clip>.rttm = fork clip diarization for the cascades)"},
+  {"system": "ours-wordassign", "corpus": "alimeeting", "subset": "test", "clips": true, "purpose": "D2 a: ours word-assignment on clips"},
+  {"system": "ours-wordassign", "corpus": "aishell4", "subset": "test", "clips": true, "purpose": "D2 a: ours word-assignment on clips"},
+  {"kind": "command", "name": "d3_clips_pass1", "background": true, "argv": ["{pinned}", "release/whisper-pyannote-fastid/scripts/run_grid_d3.py"], "purpose": "D3 clip registration cells (CPU reuse) once the ours-wordassign clip folders exist"},
+
+  {"kind": "diarizen", "corpus": "alimeeting", "subset": "eval", "clips": true, "purpose": "D2 b: DiariZen v2 on clip wavs"},
+  {"kind": "diarizen", "corpus": "alimeeting", "subset": "test", "clips": true, "purpose": "D2 b: DiariZen v2 on clip wavs"},
+  {"kind": "diarizen", "corpus": "aishell4", "subset": "test", "clips": true, "purpose": "D2 b: DiariZen v2 on clip wavs"},
+
+  {"system": "ours-segasr-para", "corpus": "alimeeting", "subset": "eval", "clips": true, "merge_gap": 1.0, "rttm_from": {"system": "ours-wordassign", "clips": true}, "purpose": "D2 c: Paraformer cascade on the fork clip diarization"},
+  {"system": "diarizen-large-para", "corpus": "alimeeting", "subset": "eval", "clips": true, "merge_gap": 1.0, "rttm_from": "diarizen", "purpose": "D2 c: Paraformer cascade on DiariZen v2 clip diarization"},
+  {"system": "ours-segasr-para", "corpus": "alimeeting", "subset": "test", "clips": true, "merge_gap": 1.0, "rttm_from": {"system": "ours-wordassign", "clips": true}, "purpose": "D2 c: Paraformer cascade on the fork clip diarization"},
+  {"system": "diarizen-large-para", "corpus": "alimeeting", "subset": "test", "clips": true, "merge_gap": 1.0, "rttm_from": "diarizen", "purpose": "D2 c: Paraformer cascade on DiariZen v2 clip diarization"},
+  {"system": "ours-segasr-para", "corpus": "aishell4", "subset": "test", "clips": true, "merge_gap": 1.0, "rttm_from": {"system": "ours-wordassign", "clips": true}, "purpose": "D2 c: Paraformer cascade on the fork clip diarization"},
+  {"system": "diarizen-large-para", "corpus": "aishell4", "subset": "test", "clips": true, "merge_gap": 1.0, "rttm_from": "diarizen", "purpose": "D2 c: Paraformer cascade on DiariZen v2 clip diarization"},
+
+  {"system": "whisperx-pyannote31", "corpus": "alimeeting", "subset": "eval", "clips": true, "purpose": "D2 d: whisperX + pyannote 3.1 on clips"},
+  {"system": "whisperx-community1", "corpus": "alimeeting", "subset": "eval", "clips": true, "purpose": "D2 d: whisperX + community-1 on clips"},
+  {"system": "whisperx-pyannote31", "corpus": "alimeeting", "subset": "test", "clips": true, "purpose": "D2 d: whisperX + pyannote 3.1 on clips"},
+  {"system": "whisperx-community1", "corpus": "alimeeting", "subset": "test", "clips": true, "purpose": "D2 d: whisperX + community-1 on clips"},
+  {"system": "whisperx-pyannote31", "corpus": "aishell4", "subset": "test", "clips": true, "purpose": "D2 d: whisperX + pyannote 3.1 on clips"},
+  {"system": "whisperx-community1", "corpus": "aishell4", "subset": "test", "clips": true, "purpose": "D2 d: whisperX + community-1 on clips"},
+
+  {"system": "ours-segasr-whisper", "corpus": "alimeeting", "subset": "eval", "clips": true, "merge_gap": 1.0, "rttm_from": {"system": "ours-wordassign", "clips": true}, "purpose": "D2 e: per-span Whisper cascade on the fork clip diarization (Eval only)"},
+
+  {"system": "ours-segasr-whisper", "corpus": "alimeeting", "subset": "test", "merge_gap": 1.0, "args": ["--rttm-dir", "pyannote_work/experiments/20260930-1004_p10_fork_alimeeting_test/rttm/alimeeting"], "purpose": "D1 addendum f: per-span Whisper cascade, whole meetings, fork RTTMs"},
+  {"system": "ours-segasr-whisper", "corpus": "aishell4", "subset": "test", "merge_gap": 1.0, "args": ["--rttm-dir", "pyannote_work/experiments/20260930-1008_p10_fork_aishell4_test/rttm/aishell4"], "purpose": "D1 addendum f: per-span Whisper cascade, whole meetings, fork RTTMs"},
+
+  {"kind": "command", "name": "d3_clips_final", "wait_for": ["d3_clips_pass1"], "argv": ["{pinned}", "release/whisper-pyannote-fastid/scripts/run_grid_d3.py"], "purpose": "D3 final pass over every clip registration cell"}
+ ]
+}

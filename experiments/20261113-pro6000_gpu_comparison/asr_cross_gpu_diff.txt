@@ -1,0 +1,26 @@
+# Cross-GPU ASR word differences (RTX 5090 R3/R4 outputs vs RTX PRO 6000 R3/R4 outputs; first measured pass; words lower-cased, punctuation stripped; difflib word alignment). Ours (C7) keeps only md5s, so it is not in this list; it uses the same batched faster-whisper large-v3 engine as whisperX. seqasr-faster-whisper is not identical across passes even on one GPU (temperature fallback), so its cross-GPU difference is not meaningful.
+# python -I asr_xgpu_diff.py <5090 dir> <6000 dir> ...
+== 20261023-1249_p10_whisperx_with_prs/whisperx-pyannote31-base407  vs  20261113-pro6000_p10_whisperx_with_prs/whisperx-pyannote31-base407
+  crixb    words    842 /    842  edit dist     0 (0.00 %)  speaker same on matched words 100.00 %
+  EN2002c  words   8096 /   8093  edit dist    20 (0.25 %)  speaker same on matched words 100.00 %
+  hycgx    words    815 /    815  edit dist     1 (0.12 %)  speaker same on matched words 100.00 %
+  qvtia    words    671 /    671  edit dist     0 (0.00 %)  speaker same on matched words 100.00 %
+  TS3003c  words   3621 /   3627  edit dist    12 (0.33 %)  speaker same on matched words 99.89 %
+  TS3003d  words   4179 /   4177  edit dist     2 (0.05 %)  speaker same on matched words 99.98 %
+  TOTAL    words  18224  edit dist 35 (0.19 %)  speaker same 99.97 %
+== 20261023-1249_p10_whisperx_with_prs/whisperx-pyannote31-pr1996  vs  20261113-pro6000_p10_whisperx_with_prs/whisperx-pyannote31-pr1996
+  crixb    words    842 /    842  edit dist     0 (0.00 %)  speaker same on matched words 100.00 %
+  EN2002c  words   8096 /   8093  edit dist    20 (0.25 %)  speaker same on matched words 100.00 %
+  hycgx    words    815 /    815  edit dist     1 (0.12 %)  speaker same on matched words 100.00 %
+  qvtia    words    671 /    671  edit dist     0 (0.00 %)  speaker same on matched words 100.00 %
+  TS3003c  words   3621 /   3627  edit dist    12 (0.33 %)  speaker same on matched words 99.89 %
+  TS3003d  words   4179 /   4177  edit dist     2 (0.05 %)  speaker same on matched words 99.98 %
+  TOTAL    words  18224  edit dist 35 (0.19 %)  speaker same 99.97 %
+== 20261027-0054_p10_last_5090_timings/seqasr-faster-whisper  vs  20261113-pro6000_p10_last_timings/seqasr-faster-whisper
+  crixb    words    912 /    911  edit dist     3 (0.33 %)  speaker same on matched words 100.00 %
+  EN2002c  words   8890 /   8905  edit dist  1497 (16.84 %)  speaker same on matched words 100.00 %
+  hycgx    words    866 /    866  edit dist     0 (0.00 %)  speaker same on matched words 100.00 %
+  qvtia    words    686 /    675  edit dist    23 (3.35 %)  speaker same on matched words 100.00 %
+  TS3003c  words   3920 /   3951  edit dist   594 (15.15 %)  speaker same on matched words 100.00 %
+  TS3003d  words   4606 /   4824  edit dist  1193 (25.90 %)  speaker same on matched words 100.00 %
+  TOTAL    words  19880  edit dist 3310 (16.65 %)  speaker same 100.00 %

@@ -1,0 +1,61 @@
+{
+ "comment": [
+  "D1 whole-meeting grid (TASKS.md D1 + lead decisions 2026-09-30), consumed by scripts/run_grid.py in this order:",
+  "a. Paraformer cascades with the merge-gap standard (--merge-gap 1.0: adjacent same-speaker RTTM turns <= 1.0 s apart become one ASR span);",
+  "   the per-turn runs of 2026-09-30 19:52-20:00 stay on disk as status superseded_by_merge_gap (sensitivity note).",
+  "b. ours-wordassign (wpf.cli run, --vad-mode chunk default, words view).",
+  "c. whisperX x {pyannote 3.1, community-1 stock} (words view primary; run_grid also stores the segments view as scores_segments.json",
+  "   and the number of words with speaker UNKNOWN).",
+  "d. ours-wordassign-vadfilter ablation (wpf.cli run --vad-mode filter, system id ours-wordassign-vadfilter).",
+  "e. faster-whisper cascades on AliMeeting Eval only (attribution ablation at equal ASR engine), --merge-gap 1.0.",
+  "Cell fields: system / corpus / subset / mode (run_system.py ids), merge_gap (cascades only -> run_system.py --merge-gap),",
+  "args (extra run_system.py options, e.g. --rttm-dir), runner_args (each becomes --runner-arg), purpose (meta.purpose).",
+  "Cascade RTTMs are auto-discovered by run_system.py: newest *_p10_fork_<corpus>_<subset>* (ours) / *_p10_diarizen-v2_<corpus>-<subset>_diar* (diarizen)."
+ ],
+ "cells": [
+  {"system": "ours-segasr-para", "corpus": "alimeeting", "subset": "eval", "mode": "no-regist", "merge_gap": 1.0,
+   "purpose": "D1 grid a: Paraformer cascade on fork fast+E RTTMs, merge-gap 1.0 standard"},
+  {"system": "diarizen-large-para", "corpus": "alimeeting", "subset": "eval", "mode": "no-regist", "merge_gap": 1.0,
+   "purpose": "D1 grid a: Paraformer cascade on DiariZen v2 RTTMs, merge-gap 1.0 standard"},
+  {"system": "ours-segasr-para", "corpus": "alimeeting", "subset": "test", "mode": "no-regist", "merge_gap": 1.0,
+   "purpose": "D1 grid a: Paraformer cascade on fork fast+E RTTMs, merge-gap 1.0 standard"},
+  {"system": "diarizen-large-para", "corpus": "alimeeting", "subset": "test", "mode": "no-regist", "merge_gap": 1.0,
+   "purpose": "D1 grid a: Paraformer cascade on DiariZen v2 RTTMs, merge-gap 1.0 standard"},
+  {"system": "ours-segasr-para", "corpus": "aishell4", "subset": "test", "mode": "no-regist", "merge_gap": 1.0,
+   "purpose": "D1 grid a: Paraformer cascade on fork fast+E RTTMs, merge-gap 1.0 standard"},
+  {"system": "diarizen-large-para", "corpus": "aishell4", "subset": "test", "mode": "no-regist", "merge_gap": 1.0,
+   "purpose": "D1 grid a: Paraformer cascade on DiariZen v2 RTTMs, merge-gap 1.0 standard"},
+
+  {"system": "ours-wordassign", "corpus": "alimeeting", "subset": "eval", "mode": "no-regist",
+   "purpose": "D1 grid b: ours word-assignment (wpf.cli run, --vad-mode chunk default)"},
+  {"system": "ours-wordassign", "corpus": "alimeeting", "subset": "test", "mode": "no-regist",
+   "purpose": "D1 grid b: ours word-assignment (wpf.cli run, --vad-mode chunk default)"},
+  {"system": "ours-wordassign", "corpus": "aishell4", "subset": "test", "mode": "no-regist",
+   "purpose": "D1 grid b: ours word-assignment (wpf.cli run, --vad-mode chunk default)"},
+
+  {"system": "whisperx-pyannote31", "corpus": "alimeeting", "subset": "eval", "mode": "no-regist",
+   "purpose": "D1 grid c: whisperX 3.8.6 + pyannote/speaker-diarization-3.1 (production replica)"},
+  {"system": "whisperx-community1", "corpus": "alimeeting", "subset": "eval", "mode": "no-regist",
+   "purpose": "D1 grid c: whisperX 3.8.6 + community-1 stock"},
+  {"system": "whisperx-pyannote31", "corpus": "alimeeting", "subset": "test", "mode": "no-regist",
+   "purpose": "D1 grid c: whisperX 3.8.6 + pyannote/speaker-diarization-3.1 (production replica)"},
+  {"system": "whisperx-community1", "corpus": "alimeeting", "subset": "test", "mode": "no-regist",
+   "purpose": "D1 grid c: whisperX 3.8.6 + community-1 stock"},
+  {"system": "whisperx-pyannote31", "corpus": "aishell4", "subset": "test", "mode": "no-regist",
+   "purpose": "D1 grid c: whisperX 3.8.6 + pyannote/speaker-diarization-3.1 (production replica)"},
+  {"system": "whisperx-community1", "corpus": "aishell4", "subset": "test", "mode": "no-regist",
+   "purpose": "D1 grid c: whisperX 3.8.6 + community-1 stock"},
+
+  {"system": "ours-wordassign-vadfilter", "corpus": "alimeeting", "subset": "eval", "mode": "no-regist",
+   "purpose": "D1 grid d: ablation, faster-whisper built-in vad_filter (wpf.cli run --vad-mode filter)"},
+  {"system": "ours-wordassign-vadfilter", "corpus": "alimeeting", "subset": "test", "mode": "no-regist",
+   "purpose": "D1 grid d: ablation, faster-whisper built-in vad_filter (wpf.cli run --vad-mode filter)"},
+  {"system": "ours-wordassign-vadfilter", "corpus": "aishell4", "subset": "test", "mode": "no-regist",
+   "purpose": "D1 grid d: ablation, faster-whisper built-in vad_filter (wpf.cli run --vad-mode filter)"},
+
+  {"system": "ours-segasr-whisper", "corpus": "alimeeting", "subset": "eval", "mode": "no-regist", "merge_gap": 1.0,
+   "purpose": "D1 grid e: faster-whisper cascade on fork fast+E RTTMs, merge-gap 1.0 standard (Eval only)"},
+  {"system": "diarizen-large-whisper", "corpus": "alimeeting", "subset": "eval", "mode": "no-regist", "merge_gap": 1.0,
+   "purpose": "D1 grid e: faster-whisper cascade on DiariZen v2 RTTMs, merge-gap 1.0 standard (Eval only)"}
+ ]
+}

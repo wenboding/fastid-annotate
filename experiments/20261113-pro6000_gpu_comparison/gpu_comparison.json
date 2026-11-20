@@ -1,0 +1,1155 @@
+{
+ "a": {
+  "label": "RTX 5090",
+  "gpu": [
+   "NVIDIA GeForce RTX 5090",
+   "610.74",
+   "32607 MiB",
+   "Default",
+   "P0"
+  ],
+  "platform": "Windows-10-10.0.26200-SP0",
+  "dirs": {
+   "c7": "pyannote_work\\experiments\\20261001-0949_p10_speed_protocol_public",
+   "r1": "pyannote_work\\experiments\\20261021-0033_p10_upstream_pr_comparison_public",
+   "r3": "pyannote_work\\experiments\\20261023-1249_p10_whisperx_with_prs_public",
+   "r4": "pyannote_work\\experiments\\20261027-0054_p10_last_5090_timings_public"
+  }
+ },
+ "b": {
+  "label": "RTX PRO 6000",
+  "gpu": [
+   "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "595.99.02",
+   "97887 MiB",
+   "Default",
+   "P8"
+  ],
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "dirs": {
+   "c7": "pyannote_work\\experiments\\20261113-pro6000_p10_speed_protocol",
+   "r1": "pyannote_work\\experiments\\20261113-pro6000_p10_upstream_pr_comparison",
+   "r3": "pyannote_work\\experiments\\20261113-pro6000_p10_whisperx_with_prs",
+   "r4": "pyannote_work\\experiments\\20261113-pro6000_p10_last_timings"
+  }
+ },
+ "tier": {
+  "files": [
+   "EN2002c",
+   "TS3003d",
+   "TS3003c",
+   "hycgx",
+   "qvtia",
+   "crixb"
+  ],
+  "hours": 2.5209221874999996
+ },
+ "rows": [
+  {
+   "group": "End to end (C7)",
+   "label": "ours: faster-whisper batched + fork + word assignment",
+   "a": {
+    "sph": 33.71196188484594,
+    "ci": [
+     30.75269102348018,
+     38.289833954587536
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 12431.0,
+    "stages": {
+     "asr_s": 24.55738217847176,
+     "diar_s": 9.126375305776161,
+     "assign_s": 0.026555321723256402,
+     "ident_s": 6.345084865504539e-07
+    }
+   },
+   "b": {
+    "sph": 22.759566743667957,
+    "ci": [
+     20.86787480131872,
+     25.751773071901248
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 12728.0,
+    "stages": {
+     "asr_s": 15.626578718427552,
+     "diar_s": 7.092379359289266,
+     "assign_s": 0.02300237876748184,
+     "ident_s": 7.735263909646131e-07
+    }
+   },
+   "ratio_b_over_a": 0.6751184289247414
+  },
+  {
+   "group": "End to end (C7)",
+   "label": "ours, built-in VAD filter (ablation)",
+   "a": {
+    "sph": 29.535231023436324,
+    "ci": [
+     25.59940093649064,
+     35.625843262369116
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 13003.0,
+    "stages": {
+     "asr_s": 20.389502878728187,
+     "diar_s": 9.121288714832968,
+     "assign_s": 0.027101510877007472,
+     "ident_s": 7.933665064728383e-07
+    }
+   },
+   "b": {
+    "sph": 20.170689125643637,
+    "ci": [
+     17.629122107712217,
+     23.95938415600729
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 13240.0,
+    "stages": {
+     "asr_s": 13.181115059704576,
+     "diar_s": 6.938478066768805,
+     "assign_s": 0.022699405116091833,
+     "ident_s": 6.70389358446713e-07
+    }
+   },
+   "ratio_b_over_a": 0.6829365617502066
+  },
+  {
+   "group": "End to end (C7)",
+   "label": "whisperX 3.8.6 + pyannote 3.1 (production)",
+   "a": {
+    "sph": 61.07490769187158,
+    "ci": [
+     55.868248823348765,
+     69.05401183537664
+    ],
+    "torch_mb": 3213.2392578125,
+    "smi_mb": 14450.0,
+    "stages": {
+     "asr_s": 18.88007286999659,
+     "diar_s": 23.055986292737593,
+     "assign_s": 19.09930776070804,
+     "ident_s": 0.0
+    }
+   },
+   "b": {
+    "sph": 40.73859528399285,
+    "ci": [
+     37.523250185126905,
+     45.59667416983286
+    ],
+    "torch_mb": 3213.2392578125,
+    "smi_mb": 14528.0,
+    "stages": {
+     "asr_s": 12.482165712621631,
+     "diar_s": 18.428631882156896,
+     "assign_s": 9.84743422192602,
+     "ident_s": 0.0
+    }
+   },
+   "ratio_b_over_a": 0.6670267188863017
+  },
+  {
+   "group": "End to end (C7)",
+   "label": "whisperX 3.8.6 + community-1",
+   "a": {
+    "sph": 61.24563219936674,
+    "ci": [
+     55.783935052457856,
+     69.43257475445961
+    ],
+    "torch_mb": 3213.2392578125,
+    "smi_mb": 13996.0,
+    "stages": {
+     "asr_s": 18.808250423322082,
+     "diar_s": 23.32287913988727,
+     "assign_s": 19.142508142265942,
+     "ident_s": 0.0
+    }
+   },
+   "b": {
+    "sph": 40.805671275009026,
+    "ci": [
+     37.59052455622086,
+     45.66871658709062
+    ],
+    "torch_mb": 3213.2392578125,
+    "smi_mb": 14464.0,
+    "stages": {
+     "asr_s": 12.459516019472414,
+     "diar_s": 18.470738003293146,
+     "assign_s": 9.881297143369043,
+     "ident_s": 0.0
+    }
+   },
+   "ratio_b_over_a": 0.6662625530940465
+  },
+  {
+   "group": "End to end (C7)",
+   "label": "fork + Paraformer cascade",
+   "a": {
+    "sph": 11.584942702388927,
+    "ci": [
+     10.516605135936615,
+     12.482961485402694
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 3233.0,
+    "stages": {
+     "asr_s": 2.426011215218847,
+     "diar_s": 9.172259189416296,
+     "assign_s": 0.0,
+     "ident_s": 0.0
+    }
+   },
+   "b": {
+    "sph": 8.291661498179254,
+    "ci": [
+     7.784211461267849,
+     8.922824927644857
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 3374.0,
+    "stages": {
+     "asr_s": 1.2063250754338315,
+     "diar_s": 7.085369482075996,
+     "assign_s": 0.0,
+     "ident_s": 0.0
+    }
+   },
+   "ratio_b_over_a": 0.7157274499484088
+  },
+  {
+   "group": "End to end (C7)",
+   "label": "DiariZen + Paraformer cascade",
+   "a": {
+    "sph": 58.99116376450099,
+    "ci": [
+     58.07730141274814,
+     59.611398638645994
+    ],
+    "torch_mb": 11224.23388671875,
+    "smi_mb": 16968.0,
+    "stages": {
+     "asr_s": 2.8320842409080935,
+     "diar_s": 56.15192218215516,
+     "assign_s": 0.0,
+     "ident_s": 0.0
+    }
+   },
+   "b": {
+    "sph": 52.10390753641731,
+    "ci": [
+     51.74814885693449,
+     52.54974125404756
+    ],
+    "torch_mb": 11224.23388671875,
+    "smi_mb": 17108.0,
+    "stages": {
+     "asr_s": 1.2945916130149797,
+     "diar_s": 50.80931592340233,
+     "assign_s": 0.0,
+     "ident_s": 0.0
+    }
+   },
+   "ratio_b_over_a": 0.8832493582330679
+  },
+  {
+   "group": "Diarization only (C7)",
+   "label": "community-1 fork, fast path",
+   "a": {
+    "sph": 9.172259189416296,
+    "ci": [
+     8.459530633714909,
+     9.671549212914078
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 3233.0,
+    "stages": {
+     "diar_s": 9.172259189416296
+    }
+   },
+   "b": {
+    "sph": 7.085369482075996,
+    "ci": [
+     6.679515117043265,
+     7.375324962427107
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 3374.0,
+    "stages": {
+     "diar_s": 7.085369482075996
+    }
+   },
+   "ratio_b_over_a": 0.772478114252558
+  },
+  {
+   "group": "Diarization only (C7)",
+   "label": "community-1 stock 4.0.7",
+   "a": {
+    "sph": 23.576305327432177,
+    "ci": [
+     23.027718969516172,
+     23.92153391210217
+    ],
+    "torch_mb": 1628.822265625,
+    "smi_mb": 2934.0,
+    "stages": {
+     "diar_s": 23.576305327432177
+    }
+   },
+   "b": {
+    "sph": 18.656267630235657,
+    "ci": [
+     18.4167285871833,
+     18.8938474659977
+    ],
+    "torch_mb": 1628.822265625,
+    "smi_mb": 3078.0,
+    "stages": {
+     "diar_s": 18.656267630235657
+    }
+   },
+   "ratio_b_over_a": 0.7913143035405206
+  },
+  {
+   "group": "Diarization only (C7)",
+   "label": "pyannote 3.1",
+   "a": {
+    "sph": 23.328971989434585,
+    "ci": [
+     22.947317325826603,
+     23.535686267718482
+    ],
+    "torch_mb": 1628.822265625,
+    "smi_mb": 2941.0,
+    "stages": {
+     "diar_s": 23.328971989434585
+    }
+   },
+   "b": {
+    "sph": 18.49877045798355,
+    "ci": [
+     18.258757283460938,
+     18.66489398720341
+    ],
+    "torch_mb": 1628.822265625,
+    "smi_mb": 3078.0,
+    "stages": {
+     "diar_s": 18.49877045798355
+    }
+   },
+   "ratio_b_over_a": 0.7929526627389079
+  },
+  {
+   "group": "Diarization only (C7)",
+   "label": "DiariZen-large v2",
+   "a": {
+    "sph": 56.15192218215516,
+    "ci": [
+     55.387219510949755,
+     56.45624387347895
+    ],
+    "torch_mb": 11224.23388671875,
+    "smi_mb": 16968.0,
+    "stages": {
+     "diar_s": 56.15192218215516
+    }
+   },
+   "b": {
+    "sph": 50.80931592340233,
+    "ci": [
+     50.24959120617563,
+     51.09518175197409
+    ],
+    "torch_mb": 11224.23388671875,
+    "smi_mb": 17108.0,
+    "stages": {
+     "diar_s": 50.80931592340233
+    }
+   },
+   "ratio_b_over_a": 0.9048544368361678
+  },
+  {
+   "group": "Upstream PRs (R1)",
+   "label": "stock 4.0.7",
+   "a": {
+    "sph": 23.420343076370937,
+    "ci": [
+     22.972169587044608,
+     23.928164712420923
+    ],
+    "torch_mb": 1628.822265625,
+    "smi_mb": 3107.0,
+    "file_path": 109.82487558428082,
+    "emb": 19.697929014345387
+   },
+   "b": {
+    "sph": 18.406392907754093,
+    "ci": [
+     18.141612485292445,
+     18.52753572362198
+    ],
+    "torch_mb": 1628.822265625,
+    "smi_mb": 3078.0,
+    "file_path": 58.31309108385565,
+    "emb": 16.12952380942941
+   },
+   "ratio_b_over_a": 0.785914742911026
+  },
+  {
+   "group": "Upstream PRs (R1)",
+   "label": "+ PR #2048",
+   "a": {
+    "sph": 12.933370558457923,
+    "ci": [
+     12.45788826782883,
+     13.262860393546463
+    ],
+    "torch_mb": 536.42236328125,
+    "smi_mb": 1319.0,
+    "file_path": 98.97430263301331,
+    "emb": 9.297482768882654
+   },
+   "b": {
+    "sph": 9.528289208648987,
+    "ci": [
+     9.363116418388268,
+     9.631251987154373
+    ],
+    "torch_mb": 536.42236328125,
+    "smi_mb": 1474.0,
+    "file_path": 48.96953563744268,
+    "emb": 7.230591574933423
+   },
+   "ratio_b_over_a": 0.7367212719671018
+  },
+  {
+   "group": "Upstream PRs (R1)",
+   "label": "+ PR #1996, fp32",
+   "a": {
+    "sph": 10.76132029559858,
+    "ci": [
+     10.188105085488333,
+     11.225181633376328
+    ],
+    "torch_mb": 7287.6640625,
+    "smi_mb": 10314.0,
+    "file_path": 110.06823061650263,
+    "emb": 6.818877744487048
+   },
+   "b": {
+    "sph": 7.937530898501481,
+    "ci": [
+     7.772330963126424,
+     8.043273423979954
+    ],
+    "torch_mb": 7287.6640625,
+    "smi_mb": 10442.0,
+    "file_path": 57.54690633068187,
+    "emb": 5.578574319244324
+   },
+   "ratio_b_over_a": 0.7375982389212931
+  },
+  {
+   "group": "Upstream PRs (R1)",
+   "label": "+ PR #1996, fp16 (NaN output, not a result)",
+   "a": {
+    "sph": 6.047072406890676,
+    "ci": [
+     5.999977593133136,
+     6.316292975241409
+    ],
+    "torch_mb": 7287.6640625,
+    "smi_mb": 9664.0,
+    "file_path": 109.59174280352528,
+    "emb": 3.480782367460254
+   },
+   "b": {
+    "sph": 4.4743367537996255,
+    "ci": [
+     4.459636027044283,
+     4.503099510918096
+    ],
+    "torch_mb": 7287.6640625,
+    "smi_mb": 9800.0,
+    "file_path": 57.6690071918374,
+    "emb": 2.6301321615069804
+   },
+   "ratio_b_over_a": 0.7399178400280261
+  },
+  {
+   "group": "Upstream PRs (R1)",
+   "label": "fork, seg batch 128 (released)",
+   "a": {
+    "sph": 9.025055875543607,
+    "ci": [
+     8.349516015643266,
+     9.508011167874445
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 3232.0,
+    "file_path": 9.336391784180874,
+    "emb": 6.189578035033787
+   },
+   "b": {
+    "sph": 7.122723564032926,
+    "ci": [
+     6.6454894836658545,
+     7.437531849050315
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 3374.0,
+    "file_path": 7.230051606660291,
+    "emb": 5.1258544579730865
+   },
+   "ratio_b_over_a": 0.7892165613438822
+  },
+  {
+   "group": "Upstream PRs (R1)",
+   "label": "fork, seg batch 32",
+   "a": {
+    "sph": 9.867442804627766,
+    "ci": [
+     9.137369591842269,
+     10.432585925320375
+    ],
+    "torch_mb": 1696.0625,
+    "smi_mb": 2942.0,
+    "file_path": 10.165511544513823,
+    "emb": 6.165222027462054
+   },
+   "b": {
+    "sph": 7.526975608405303,
+    "ci": [
+     7.125385465767401,
+     7.784137989486765
+    ],
+    "torch_mb": 1696.0625,
+    "smi_mb": 3080.0,
+    "file_path": 7.8958756476890395,
+    "emb": 5.132540209752325
+   },
+   "ratio_b_over_a": 0.7628091449261
+  },
+  {
+   "group": "whisperX + PRs (R3)",
+   "label": "whisperX + pyannote 3.1, stock",
+   "a": {
+    "sph": 61.33914754137322,
+    "ci": [
+     56.1772990815261,
+     69.23705527768159
+    ],
+    "torch_mb": 3213.2392578125,
+    "smi_mb": 14490.0,
+    "stages": {
+     "asr_s": 18.60133015320841,
+     "diar_s": 23.068267711085614,
+     "assign_s": 19.670554071595287,
+     "ident_s": 0.0
+    },
+    "extras": {
+     "align_s_per_h_median": 19.615670783040958,
+     "assign_only_s_per_h_median": 0.054810735787648134,
+     "decode_s_per_h_median": 3.966647813736375e-06
+    }
+   },
+   "b": {
+    "sph": 40.619345185163176,
+    "ci": [
+     37.39142758403146,
+     45.374885749016855
+    ],
+    "torch_mb": 3213.2392578125,
+    "smi_mb": 14528.0,
+    "stages": {
+     "asr_s": 12.4667751348433,
+     "diar_s": 18.32302902090254,
+     "assign_s": 9.81908023053538,
+     "ident_s": 0.0
+    },
+    "extras": {
+     "align_s_per_h_median": 9.78076190302862,
+     "assign_only_s_per_h_median": 0.038302049336787276,
+     "decode_s_per_h_median": 3.5026872943319723e-06
+    }
+   },
+   "ratio_b_over_a": 0.6622091570112781
+  },
+  {
+   "group": "whisperX + PRs (R3)",
+   "label": "whisperX + pyannote 3.1 + PR #2048",
+   "a": {
+    "sph": 51.02667838702366,
+    "ci": [
+     45.73764803680483,
+     59.03501602550602
+    ],
+    "torch_mb": 2120.51708984375,
+    "smi_mb": 13064.0,
+    "stages": {
+     "asr_s": 18.5894387903169,
+     "diar_s": 12.685060672831543,
+     "assign_s": 19.80762101574131,
+     "ident_s": 0.0
+    },
+    "extras": {
+     "align_s_per_h_median": 19.750506876809187,
+     "assign_only_s_per_h_median": 0.054914348714518973,
+     "decode_s_per_h_median": 4.403137931267298e-06
+    }
+   },
+   "b": {
+    "sph": 31.67092679253873,
+    "ci": [
+     28.437158789582586,
+     36.47151276110333
+    ],
+    "torch_mb": 2120.51708984375,
+    "smi_mb": 12954.0,
+    "stages": {
+     "asr_s": 12.43717412201883,
+     "diar_s": 9.402432416411386,
+     "assign_s": 9.829710896222998,
+     "ident_s": 0.0
+    },
+    "extras": {
+     "align_s_per_h_median": 9.791848905689342,
+     "assign_only_s_per_h_median": 0.038339474133154486,
+     "decode_s_per_h_median": 3.939034543549194e-06
+    }
+   },
+   "ratio_b_over_a": 0.6206738865564255
+  },
+  {
+   "group": "whisperX + PRs (R3)",
+   "label": "whisperX + pyannote 3.1 + PR #1996",
+   "a": {
+    "sph": 48.50775664818275,
+    "ci": [
+     43.269892564664204,
+     56.52476144343836
+    ],
+    "torch_mb": 8873.0732421875,
+    "smi_mb": 21229.0,
+    "stages": {
+     "asr_s": 18.54552716141222,
+     "diar_s": 10.360962757818063,
+     "assign_s": 19.637955881860467,
+     "ident_s": 0.0
+    },
+    "extras": {
+     "align_s_per_h_median": 19.580421182575837,
+     "assign_only_s_per_h_median": 0.05461310957627546,
+     "decode_s_per_h_median": 3.490904987794397e-06
+    }
+   },
+   "b": {
+    "sph": 30.12475616088408,
+    "ci": [
+     26.88754923621491,
+     34.95515713878643
+    ],
+    "torch_mb": 8873.0732421875,
+    "smi_mb": 21268.0,
+    "stages": {
+     "asr_s": 12.491317302905948,
+     "diar_s": 7.847413598124423,
+     "assign_s": 9.804831114804996,
+     "ident_s": 0.0
+    },
+    "extras": {
+     "align_s_per_h_median": 9.76670413275048,
+     "assign_only_s_per_h_median": 0.038187123140052744,
+     "decode_s_per_h_median": 3.816064611094468e-06
+    }
+   },
+   "ratio_b_over_a": 0.6210296711796637
+  },
+  {
+   "group": "whisperX + PRs (R3)",
+   "label": "whisperX + community-1 + PR #1996",
+   "a": {
+    "sph": 48.63738595653621,
+    "ci": [
+     43.18470700040869,
+     56.790206805142624
+    ],
+    "torch_mb": 8873.0732421875,
+    "smi_mb": 21214.0,
+    "stages": {
+     "asr_s": 18.578493787781866,
+     "diar_s": 10.5797522954275,
+     "assign_s": 19.538969209194594,
+     "ident_s": 0.0
+    },
+    "extras": {
+     "align_s_per_h_median": 19.481623329660753,
+     "assign_only_s_per_h_median": 0.056718648684147395,
+     "decode_s_per_h_median": 4.323985999247831e-06
+    }
+   },
+   "b": {
+    "sph": 30.17484381397657,
+    "ci": [
+     26.90153196779637,
+     35.03760562529318
+    ],
+    "torch_mb": 8873.0732421875,
+    "smi_mb": 21300.0,
+    "stages": {
+     "asr_s": 12.491933513515903,
+     "diar_s": 7.931330442939462,
+     "assign_s": 9.729656239141823,
+     "ident_s": 0.0
+    },
+    "extras": {
+     "align_s_per_h_median": 9.6910209435011,
+     "assign_only_s_per_h_median": 0.038379877204961,
+     "decode_s_per_h_median": 3.86366573561427e-06
+    }
+   },
+   "ratio_b_over_a": 0.62040430875421
+  },
+  {
+   "group": "whisperX + PRs (R3)",
+   "label": "ours (same run)",
+   "a": {
+    "sph": 33.465335272190764,
+    "ci": [
+     30.572512601452473,
+     37.88256884944436
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 12464.0,
+    "stages": {
+     "asr_s": 24.235788317106326,
+     "diar_s": 9.15030488212942,
+     "assign_s": 0.02641489695992248,
+     "ident_s": 5.949787001976746e-07
+    },
+    "extras": {
+     "decode_s_per_h_median": 2.1023750624960673e-06,
+     "chunking_s_per_h_median": 4.281630569089842
+    }
+   },
+   "b": {
+    "sph": 22.66676749815364,
+    "ci": [
+     20.79342119945303,
+     25.595170887954314
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 12536.0,
+    "stages": {
+     "asr_s": 15.586039859868439,
+     "diar_s": 7.063119577147179,
+     "assign_s": 0.022560799093630117,
+     "ident_s": 7.378246456283364e-07
+    },
+    "extras": {
+     "decode_s_per_h_median": 2.03496935915718e-06,
+     "chunking_s_per_h_median": 3.0018485959315777
+    }
+   },
+   "ratio_b_over_a": 0.6773207951987683
+  },
+  {
+   "group": "R4",
+   "label": "faster-whisper sequential (beam 5)",
+   "a": {
+    "sph": 249.97257595837704,
+    "ci": [
+     216.39113529961256,
+     276.090120190262
+    ],
+    "torch_mb": null,
+    "smi_mb": 7915.0
+   },
+   "b": {
+    "sph": 126.38691627803418,
+    "ci": [
+     104.8300715724557,
+     142.80226969090083
+    ],
+    "torch_mb": null,
+    "smi_mb": 5820.0
+   },
+   "ratio_b_over_a": 0.5056031278370268
+  },
+  {
+   "group": "R4",
+   "label": "fork + per-span Whisper cascade",
+   "a": {
+    "sph": 175.28050036252952,
+    "ci": [
+     128.41305450196126,
+     232.67741866454696
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 3222.0
+   },
+   "b": {
+    "sph": 89.12838930694,
+    "ci": [
+     65.94396986568354,
+     116.38281105167692
+    ],
+    "torch_mb": 1695.5419921875,
+    "smi_mb": 3374.0
+   },
+   "ratio_b_over_a": 0.5084900438017768
+  },
+  {
+   "group": "R4",
+   "label": "DiariZen + per-span Whisper cascade",
+   "a": {
+    "sph": 236.52099130886305,
+    "ci": [
+     189.44540669399152,
+     291.7464257043138
+    ],
+    "torch_mb": 11224.23388671875,
+    "smi_mb": 16963.0
+   },
+   "b": {
+    "sph": 140.22804136551656,
+    "ci": [
+     116.50552847309761,
+     165.81569413258222
+    ],
+    "torch_mb": 11224.23388671875,
+    "smi_mb": 17108.0
+   },
+   "ratio_b_over_a": 0.5928777847138249
+  },
+  {
+   "group": "R4 long file (2.52 h)",
+   "label": "stock 4.0.7",
+   "a": {
+    "sph": 26.561643446202893,
+    "ci": [
+     26.50185469082414,
+     27.02499582803694
+    ],
+    "torch_mb": 1628.822265625,
+    "smi_mb": 2934.0,
+    "file_path": 307.44390225253625,
+    "identical_to_stock": true,
+    "rttm_md5": "2ab04c05d8a9160a62bf31e45a0dee07"
+   },
+   "b": {
+    "sph": 19.969415986189272,
+    "ci": [
+     19.935065639546007,
+     20.109061432504863
+    ],
+    "torch_mb": 1628.822265625,
+    "smi_mb": 3078.0,
+    "file_path": 145.55200531154844,
+    "identical_to_stock": true,
+    "rttm_md5": "2ab04c05d8a9160a62bf31e45a0dee07"
+   },
+   "ratio_b_over_a": 0.75181402184826
+  },
+  {
+   "group": "R4 long file (2.52 h)",
+   "label": "+ PR #2048",
+   "a": {
+    "sph": 15.878611326636655,
+    "ci": [
+     15.863680163674175,
+     15.944430414916985
+    ],
+    "torch_mb": 536.42236328125,
+    "smi_mb": 1352.0,
+    "file_path": 297.4820793829129,
+    "identical_to_stock": true,
+    "rttm_md5": "2ab04c05d8a9160a62bf31e45a0dee07"
+   },
+   "b": {
+    "sph": 10.96159336373798,
+    "ci": [
+     10.869195325370303,
+     11.005337264103757
+    ],
+    "torch_mb": 536.42236328125,
+    "smi_mb": 1474.0,
+    "file_path": 135.67696069595507,
+    "identical_to_stock": true,
+    "rttm_md5": "2ab04c05d8a9160a62bf31e45a0dee07"
+   },
+   "ratio_b_over_a": 0.6903370287393905
+  },
+  {
+   "group": "R4 long file (2.52 h)",
+   "label": "+ PR #1996, fp32",
+   "a": {
+    "sph": 14.28067763396402,
+    "ci": [
+     13.992300664770234,
+     14.29122809845251
+    ],
+    "torch_mb": 22182.234375,
+    "smi_mb": 26170.0,
+    "file_path": 306.79026807526185,
+    "identical_to_stock": true,
+    "rttm_md5": "2ab04c05d8a9160a62bf31e45a0dee07"
+   },
+   "b": {
+    "sph": 9.452688459469677,
+    "ci": [
+     9.402626472777978,
+     9.481106243387021
+    ],
+    "torch_mb": 22182.234375,
+    "smi_mb": 26314.0,
+    "file_path": 145.31194039165487,
+    "identical_to_stock": true,
+    "rttm_md5": "2ab04c05d8a9160a62bf31e45a0dee07"
+   },
+   "ratio_b_over_a": 0.6619215629507776
+  },
+  {
+   "group": "R4 long file (2.52 h)",
+   "label": "fork (released fast path)",
+   "a": {
+    "sph": 12.077776637044911,
+    "ci": [
+     12.068375474206523,
+     12.135665968479517
+    ],
+    "torch_mb": 1754.62646484375,
+    "smi_mb": 3229.0,
+    "file_path": 12.342480919986054,
+    "identical_to_stock": false,
+    "rttm_md5": "148952f8535b8026e8963a226cbfb58a"
+   },
+   "b": {
+    "sph": 8.58783391583771,
+    "ci": [
+     8.566800921140752,
+     8.622803870658174
+    ],
+    "torch_mb": 1754.62646484375,
+    "smi_mb": 3374.0,
+    "file_path": 8.768102423629735,
+    "identical_to_stock": false,
+    "rttm_md5": "148952f8535b8026e8963a226cbfb58a"
+   },
+   "ratio_b_over_a": 0.7110442736204557
+  }
+ ],
+ "speedups": {
+  "a": {
+   "fork vs stock, in memory (R1)": 2.5950357980426637,
+   "fork vs stock, file path (R1)": 11.763096292762985,
+   "PR #2048 vs stock (R1)": 1.8108460567577984,
+   "PR #1996 fp32 vs stock (R1)": 2.1763447637507776,
+   "ours vs whisperX + pyannote 3.1 (C7)": 1.811668745369747,
+   "best patched whisperX vs ours (R3)": 1.4494926243423005,
+   "fork + Paraformer vs production (C7)": 5.271921429467005,
+   "fork vs stock on the long file (R4)": 2.199216316414821
+  },
+  "b": {
+   "fork vs stock, in memory (R1)": 2.584179035207747,
+   "fork vs stock, file path (R1)": 8.065376881976595,
+   "PR #2048 vs stock (R1)": 1.9317626181042347,
+   "PR #1996 fp32 vs stock (R1)": 2.3189066150569593,
+   "ours vs whisperX + pyannote 3.1 (C7)": 1.7899547800191284,
+   "best patched whisperX vs ours (R3)": 1.329027447929571,
+   "fork + Paraformer vs production (C7)": 4.913200483755704,
+   "fork vs stock on the long file (R4)": 2.3253146464979504
+  }
+ },
+ "identity": [
+  {
+   "label": "fork diarization RTTM (C7 diar-fork-fast)",
+   "n": 6,
+   "identical": 6,
+   "differ": []
+  },
+  {
+   "label": "stock community-1 RTTM (C7)",
+   "n": 6,
+   "identical": 6,
+   "differ": []
+  },
+  {
+   "label": "pyannote 3.1 RTTM (C7)",
+   "n": 6,
+   "identical": 6,
+   "differ": []
+  },
+  {
+   "label": "DiariZen RTTM (C7)",
+   "n": 6,
+   "identical": 4,
+   "differ": [
+    "EN2002c",
+    "TS3003d"
+   ]
+  },
+  {
+   "label": "ours words + segments (C7)",
+   "n": 6,
+   "identical": 0,
+   "differ": [
+    "EN2002c",
+    "TS3003c",
+    "TS3003d",
+    "crixb",
+    "hycgx",
+    "qvtia"
+   ]
+  },
+  {
+   "label": "whisperX + pyannote 3.1 words (C7)",
+   "n": 6,
+   "identical": 2,
+   "differ": [
+    "EN2002c",
+    "TS3003c",
+    "TS3003d",
+    "hycgx"
+   ]
+  },
+  {
+   "label": "R1 stock RTTM",
+   "n": 6,
+   "identical": 6,
+   "differ": []
+  },
+  {
+   "label": "R1 PR #2048 RTTM",
+   "n": 6,
+   "identical": 6,
+   "differ": []
+  },
+  {
+   "label": "R1 PR #1996 fp32 RTTM",
+   "n": 6,
+   "identical": 6,
+   "differ": []
+  },
+  {
+   "label": "R1 fork RTTM",
+   "n": 6,
+   "identical": 6,
+   "differ": []
+  }
+ ],
+ "longfile_fork_rttm_identical_across_gpus": true,
+ "stages": [
+  {
+   "system": "ours (C7)",
+   "stage": "asr_s",
+   "a": 24.55738217847176,
+   "b": 15.626578718427552
+  },
+  {
+   "system": "ours (C7)",
+   "stage": "assign_s",
+   "a": 0.026555321723256402,
+   "b": 0.02300237876748184
+  },
+  {
+   "system": "ours (C7)",
+   "stage": "diar_s",
+   "a": 9.126375305776161,
+   "b": 7.092379359289266
+  },
+  {
+   "system": "ours (C7)",
+   "stage": "chunking_s (part of the above)",
+   "a": 4.450597743727838,
+   "b": 3.002313231851735
+  },
+  {
+   "system": "whisperX + pyannote 3.1 (C7)",
+   "stage": "asr_s",
+   "a": 18.88007286999659,
+   "b": 12.482165712621631
+  },
+  {
+   "system": "whisperX + pyannote 3.1 (C7)",
+   "stage": "assign_s",
+   "a": 19.09930776070804,
+   "b": 9.84743422192602
+  },
+  {
+   "system": "whisperX + pyannote 3.1 (C7)",
+   "stage": "diar_s",
+   "a": 23.055986292737593,
+   "b": 18.428631882156896
+  },
+  {
+   "system": "whisperX + pyannote 3.1 (C7)",
+   "stage": "align_s (part of the above)",
+   "a": 19.043857259064612,
+   "b": 9.809310107077833
+  },
+  {
+   "system": "stock 4.0.7 (R1, instrumented pass)",
+   "stage": "seg_s",
+   "a": 1.682090316371579,
+   "b": 1.254173543981996
+  },
+  {
+   "system": "stock 4.0.7 (R1, instrumented pass)",
+   "stage": "count_s",
+   "a": 0.0793329128196703,
+   "b": 0.0598525407679066
+  },
+  {
+   "system": "stock 4.0.7 (R1, instrumented pass)",
+   "stage": "emb_s",
+   "a": 19.697929014345387,
+   "b": 16.12952380942941
+  },
+  {
+   "system": "stock 4.0.7 (R1, instrumented pass)",
+   "stage": "clu_s",
+   "a": 1.2162814128348878,
+   "b": 0.6409111828248037
+  },
+  {
+   "system": "stock 4.0.7 (R1, instrumented pass)",
+   "stage": "tail_s",
+   "a": 0.6818422673384206,
+   "b": 0.4005409758408549
+  },
+  {
+   "system": "fork (R1, instrumented pass)",
+   "stage": "seg_s",
+   "a": 0.9638185629970023,
+   "b": 0.7982531019710682
+  },
+  {
+   "system": "fork (R1, instrumented pass)",
+   "stage": "count_s",
+   "a": 0.08482459356085176,
+   "b": 0.05961080740407074
+  },
+  {
+   "system": "fork (R1, instrumented pass)",
+   "stage": "emb_s",
+   "a": 6.189578035033787,
+   "b": 5.1258544579730865
+  },
+  {
+   "system": "fork (R1, instrumented pass)",
+   "stage": "clu_s",
+   "a": 1.248569002122305,
+   "b": 0.7998475161185108
+  },
+  {
+   "system": "fork (R1, instrumented pass)",
+   "stage": "tail_s",
+   "a": 0.6667523529386671,
+   "b": 0.39854757992225176
+  }
+ ]
+}

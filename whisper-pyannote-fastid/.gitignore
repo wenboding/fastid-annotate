@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+venv*/
+*.log
+# run outputs / research artefacts (anchored at the repo root: scripts/data/ must stay tracked)
+/models/
+/data/
+/experiments/
+/outputs/
+/release/
+outputs/
+# secrets
+.env
+.env.*
+# audio, voiceprints, arrays, weights
+*.npz
+*.wav
+*.flac
+*.pyvp
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.onnx
+*.safetensors

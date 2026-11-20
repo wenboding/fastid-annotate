@@ -1,0 +1,23 @@
+{
+ "description": "D3 registration grid: ours-wordassign Match-Regist (n_over 0) / Over-Regist (n_over > 0) via `wpf.cli run --reuse` on the D1 no-regist outputs; whole meetings + clips; both enrollment sources; assign rule post-filter (primary) + eligible-first (ablation twin, C1d); AISHELL-4 Over-Regist extras from AliMeeting Test (global speaker ids, `farfield_xcorpus`) next to the same-corpus rows (label-artefact illustration).",
+ "system": "ours-wordassign",
+ "n_over": [0, 1, 5, 10, 25, 50],
+ "manifests": [
+  {"corpus": "alimeeting", "subset": "eval", "source": "headset", "extras_source": "same_corpus"},
+  {"corpus": "alimeeting", "subset": "eval", "source": "farfield", "extras_source": "same_corpus"},
+  {"corpus": "alimeeting", "subset": "test", "source": "headset", "extras_source": "same_corpus"},
+  {"corpus": "alimeeting", "subset": "test", "source": "farfield", "extras_source": "same_corpus"},
+  {"corpus": "aishell4", "subset": "test", "source": "farfield", "extras_source": "same_corpus (label-artefact illustration)"},
+  {"corpus": "aishell4", "subset": "test", "source": "farfield_xcorpus", "extras_source": "alimeeting_test_farfield"}
+ ],
+ "variants": ["whole", "clips"],
+ "assign": ["post-filter", "eligible-first"],
+ "primary_assign": "post-filter",
+ "assign_suffix": {"post-filter": "", "eligible-first": "-eligfirst"},
+ "max_voiceprints": 50,
+ "blocked_reason": "blocked: fork max_voiceprints (C1b not merged)",
+ "view": "words",
+ "exclude_spans_sources": ["farfield", "farfield_xcorpus"],
+ "source_pattern": "*_p10_{system}_{corpus}-{subset}_no-regist{clips}",
+ "experiment_pattern": "<stamp>_p10_{system}_{corpus}-{subset}_{mode}-n{n_over}-{source with _ -> -}{assign_suffix}{clips}"
+}

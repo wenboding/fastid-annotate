@@ -1,0 +1,283 @@
+{
+ "schema": "pyannote-work/thresholds@1",
+ "version": "v1",
+ "backend": "cosine-v1",
+ "model_tag": "6f10ff60898a",
+ "created_utc": "2026-09-01T00:00:00Z",
+ "calibration": {
+  "file": "calib_v1.json",
+  "version": "v1",
+  "variant": "global"
+ },
+ "provenance": "deployable",
+ "share_alike_licenses": [
+  "CC-BY-SA-4.0"
+ ],
+ "derived_from": [
+  {
+   "list": "within_file_dev",
+   "corpus": "VoxConverse dev",
+   "role": "tuning",
+   "tsv": "data\\voxconverse\\lists\\trials\\within_file_dev.tsv",
+   "tsv_sha256": "af706472e5b4f692e869271c8195b1430be72d19730093d9ec81405a9f3ef9ae",
+   "n_rows_fit": 263702,
+   "n_target_fit": 23702,
+   "n_nontarget_fit": 240000,
+   "license": "CC-BY-4.0",
+   "license_statement": "License: Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "license_file": "data\\voxconverse\\LICENSE.txt"
+  },
+  {
+   "list": "within_file_train",
+   "corpus": "AISHELL-4 train_L",
+   "role": "tuning",
+   "tsv": "data\\aishell4\\lists\\trials\\within_file_train.tsv",
+   "tsv_sha256": "aae2433f8683697872448e6c6590866f974ef391fbd0a555fa1f13adef575a05",
+   "n_rows_fit": 114019,
+   "n_target_fit": 14775,
+   "n_nontarget_fit": 99244,
+   "license": "CC-BY-SA-4.0",
+   "license_statement": "License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+   "license_file": "data\\aishell4\\LICENSE.txt"
+  },
+  {
+   "list": "librispeech_anchor",
+   "corpus": "LibriSpeech test-clean",
+   "role": "tuning",
+   "tsv": "data\\librispeech\\lists\\trials\\librispeech_anchor.tsv",
+   "tsv_sha256": "be20dbc80fc400bdc9e03b6b343eb50f3210d9fb0893d6445d9d2c8679f54937",
+   "n_rows_fit": 10000,
+   "n_target_fit": 5000,
+   "n_nontarget_fit": 5000,
+   "license": "CC-BY-4.0",
+   "license_statement": "License: Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "license_file": "data\\librispeech\\LICENSE.txt"
+  }
+ ],
+ "operating_point": {
+  "name": "far1_watchlist",
+  "watchlist_far": 0.01,
+  "watchlist_sizes": [
+   2,
+   10
+  ],
+  "decision_statistic": "max calibrated score over the watchlist (PLAN 5.3)",
+  "accept_rule": "score >= threshold_raw (equivalently llr >= threshold_llr)"
+ },
+ "watchlist_empirical": {
+  "N2": {
+   "threshold_raw": 0.5401857495307923,
+   "achieved_watchlist_far": 0.00975,
+   "frr_at_threshold": 0.1325,
+   "n_target_trials": 400,
+   "n_nontarget_trials": 4000,
+   "threshold_llr": 3.582221783137175
+  },
+  "N5": {
+   "threshold_raw": 0.6439349651336671,
+   "achieved_watchlist_far": 0.00925,
+   "frr_at_threshold": 0.3025,
+   "n_target_trials": 400,
+   "n_nontarget_trials": 4000,
+   "threshold_llr": 5.451739341446089
+  },
+  "N10": {
+   "threshold_raw": 0.7352399826049806,
+   "achieved_watchlist_far": 0.0095,
+   "frr_at_threshold": 0.17,
+   "n_target_trials": 200,
+   "n_nontarget_trials": 2000,
+   "threshold_llr": 7.097017643864337
+  },
+  "cell": "e20:t5",
+  "pooled_N2_10": {
+   "threshold_raw": 0.6227890253067018,
+   "achieved_watchlist_far": 0.0099,
+   "frr_at_threshold": 0.212,
+   "n_target_trials": 1000,
+   "n_nontarget_trials": 10000,
+   "method": "watchlist_empirical_max",
+   "n1_binomial_crosscheck": {
+    "pair_far_target": 0.0010045287082499632,
+    "threshold_raw": 0.7493913769721986,
+    "achieved_pair_far": 0.0009313877677739833,
+    "implied_watchlist_far_at_N10": 0.009274937732643873,
+    "frr_at_threshold": 0.45608308605341247,
+    "n_target": 3370,
+    "n_nontarget": 25768,
+    "threshold_llr": 7.352019863306031
+   },
+   "threshold_llr": 5.0706983324732935
+  }
+ },
+ "cells": {
+  "e5:t2": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.5594462156295777,
+   "achieved_pair_far": 0.000975,
+   "implied_watchlist_far_at_N10": 0.009707332908571842,
+   "frr_at_threshold": 0.57225,
+   "n_target": 4000,
+   "n_nontarget": 40000,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 3.929287342560018
+  },
+  "e5:t5": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.6171923279762269,
+   "achieved_pair_far": 0.0009669509963048658,
+   "implied_watchlist_far_at_N10": 0.00962754353059192,
+   "frr_at_threshold": 0.47649067507223536,
+   "n_target": 3807,
+   "n_nontarget": 28957,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 4.96984818274384
+  },
+  "e5:t15": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.6929941773414613,
+   "achieved_pair_far": 0.0009317927692881103,
+   "implied_watchlist_far_at_N10": 0.009278953917452482,
+   "frr_at_threshold": 0.2299696838458207,
+   "n_target": 2309,
+   "n_nontarget": 21464,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 6.335765867201651
+  },
+  "e10:t2": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.578250288963318,
+   "achieved_pair_far": 0.000975,
+   "implied_watchlist_far_at_N10": 0.009707332908571842,
+   "frr_at_threshold": 0.5245,
+   "n_target": 4000,
+   "n_nontarget": 40000,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 4.2681288948635885
+  },
+  "e10:t5": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.6800967454910279,
+   "achieved_pair_far": 0.0009673258813413585,
+   "implied_watchlist_far_at_N10": 0.009631259875992004,
+   "frr_at_threshold": 0.4628679449095328,
+   "n_target": 3703,
+   "n_nontarget": 27912,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 6.1033595288851075
+  },
+  "e10:t15": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.7746092081069947,
+   "achieved_pair_far": 0.0009392758183440567,
+   "implied_watchlist_far_at_N10": 0.009353156702238685,
+   "frr_at_threshold": 0.23557692307692307,
+   "n_target": 2288,
+   "n_nontarget": 21293,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 7.806434653962668
+  },
+  "e20:t2": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.6408659219741822,
+   "achieved_pair_far": 0.0009661078907514753,
+   "implied_watchlist_far_at_N10": 0.00961918553192731,
+   "frr_at_threshold": 0.56025,
+   "n_target": 4000,
+   "n_nontarget": 38298,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 5.396436464787946
+  },
+  "e20:t5": {
+   "threshold_raw": 0.6227890253067018,
+   "achieved_watchlist_far": 0.0099,
+   "frr_at_threshold": 0.212,
+   "n_target_trials": 1000,
+   "n_nontarget_trials": 10000,
+   "method": "watchlist_empirical_max",
+   "n1_binomial_crosscheck": {
+    "pair_far_target": 0.0010045287082499632,
+    "threshold_raw": 0.7493913769721986,
+    "achieved_pair_far": 0.0009313877677739833,
+    "implied_watchlist_far_at_N10": 0.009274937732643873,
+    "frr_at_threshold": 0.45608308605341247,
+    "n_target": 3370,
+    "n_nontarget": 25768,
+    "threshold_llr": 7.352019863306031
+   },
+   "threshold_llr": 5.0706983324732935
+  },
+  "e20:t15": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.8225946426391603,
+   "achieved_pair_far": 0.0009552923194497516,
+   "implied_watchlist_far_at_N10": 0.009511961380177847,
+   "frr_at_threshold": 0.21050269299820468,
+   "n_target": 2228,
+   "n_nontarget": 20936,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 8.671112154218203
+  },
+  "e30:t2": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.672429382801056,
+   "achieved_pair_far": 0.0009445946386111201,
+   "implied_watchlist_far_at_N10": 0.009405895701477096,
+   "frr_at_threshold": 0.60725,
+   "n_target": 4000,
+   "n_nontarget": 30701,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 5.965196853711802
+  },
+  "e30:t5": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.7788572907447816,
+   "achieved_pair_far": 0.000941498694740446,
+   "implied_watchlist_far_at_N10": 0.009375198039505928,
+   "frr_at_threshold": 0.43661971830985913,
+   "n_target": 2911,
+   "n_nontarget": 23367,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 7.882983329866775
+  },
+  "e30:t15": {
+   "pair_far_target": 0.0010045287082499632,
+   "threshold_raw": 0.7904414534568788,
+   "achieved_pair_far": 0.0009246642008954643,
+   "implied_watchlist_far_at_N10": 0.009208261551787111,
+   "frr_at_threshold": 0.09940891993551854,
+   "n_target": 1861,
+   "n_nontarget": 20548,
+   "method": "n1_pairs_binomial_N10",
+   "note": "no/thin watchlist trials in this cell (0 impostor trials < 1000); threshold from N=1 impostor pairs at pair-FAR 0.001005 (= 1-(1-0.01)^(1/10))",
+   "threshold_llr": 8.091725106493499
+  }
+ },
+ "pooled_fallback": {
+  "pair_far_target": 0.0010045287082499632,
+  "threshold_raw": 0.6824589371681214,
+  "achieved_pair_far": 0.0009992807536758203,
+  "implied_watchlist_far_at_N10": 0.00994799177776029,
+  "frr_at_threshold": 0.4647971515450789,
+  "n_target": 38477,
+  "n_nontarget": 339244,
+  "method": "n1_pairs_binomial_N10",
+  "note": "pooled fallback over all dev+train segment N=1 rows; use when a cell has no threshold (librispeech_anchor rows excluded: no designed e/t conditions and clean read-speech domain)",
+  "threshold_llr": 6.1459252368835315
+ },
+ "notes": [
+  "thresholds are monotone-equivalent in raw score and LLR space (the calibration is affine with positive slope)",
+  "watchlist trials exist only in the e20:t5 cell of the frozen tuning lists; every other cell uses the documented N=1 binomial fallback",
+  "derived from TUNING lists only (VoxConverse dev, AISHELL-4 train_L); librispeech_anchor rows enter the calibration fit but not the threshold pools (no designed enroll/test-duration conditions)"
+ ]
+}

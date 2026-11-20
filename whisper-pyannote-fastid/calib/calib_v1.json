@@ -1,0 +1,152 @@
+{
+ "schema": "pyannote-work/calib@1",
+ "version": "v1",
+ "backend": "cosine-v1",
+ "model_tag": "6f10ff60898a",
+ "llr_base": "e",
+ "variant": "global",
+ "global_coef": {
+  "a": 18.01958258137531,
+  "b": -6.151699939815057
+ },
+ "bucket_coef": {},
+ "bucket_upper_edges_s": {
+  "e5": 7.5,
+  "e10": 15.0,
+  "e20": 25.0,
+  "e30": null
+ },
+ "created_utc": "2026-09-01T00:00:00Z",
+ "provenance": "deployable",
+ "provenance_rule": "deployable iff every fit corpus permits commercial use (decision 18); CC-BY-4.0 / CC-BY-SA-4.0 / Apache-2.0 qualify, non-commercial or agreement-restricted corpora force research_only",
+ "share_alike_licenses": [
+  "CC-BY-SA-4.0"
+ ],
+ "artifact_license": "CC-BY-SA-4.0",
+ "artifact_license_note": "calibration coefficients are a derived artefact of the fit corpora; AISHELL-4's CC BY-SA 4.0 share-alike carries over (data/aishell4/LICENSE.txt)",
+ "derived_from": [
+  {
+   "list": "within_file_dev",
+   "corpus": "VoxConverse dev",
+   "role": "tuning",
+   "tsv": "data\\voxconverse\\lists\\trials\\within_file_dev.tsv",
+   "tsv_sha256": "af706472e5b4f692e869271c8195b1430be72d19730093d9ec81405a9f3ef9ae",
+   "n_rows_fit": 263702,
+   "n_target_fit": 23702,
+   "n_nontarget_fit": 240000,
+   "license": "CC-BY-4.0",
+   "license_statement": "License: Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "license_file": "data\\voxconverse\\LICENSE.txt"
+  },
+  {
+   "list": "within_file_train",
+   "corpus": "AISHELL-4 train_L",
+   "role": "tuning",
+   "tsv": "data\\aishell4\\lists\\trials\\within_file_train.tsv",
+   "tsv_sha256": "aae2433f8683697872448e6c6590866f974ef391fbd0a555fa1f13adef575a05",
+   "n_rows_fit": 114019,
+   "n_target_fit": 14775,
+   "n_nontarget_fit": 99244,
+   "license": "CC-BY-SA-4.0",
+   "license_statement": "License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+   "license_file": "data\\aishell4\\LICENSE.txt"
+  },
+  {
+   "list": "librispeech_anchor",
+   "corpus": "LibriSpeech test-clean",
+   "role": "tuning",
+   "tsv": "data\\librispeech\\lists\\trials\\librispeech_anchor.tsv",
+   "tsv_sha256": "be20dbc80fc400bdc9e03b6b343eb50f3210d9fb0893d6445d9d2c8679f54937",
+   "n_rows_fit": 10000,
+   "n_target_fit": 5000,
+   "n_nontarget_fit": 5000,
+   "license": "CC-BY-4.0",
+   "license_statement": "License: Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "license_file": "data\\librispeech\\LICENSE.txt"
+  }
+ ],
+ "fit_population": "segment rows with watchlist_size == 1 from the tuning lists; cluster rows excluded (PLAN 5.3: never a FAR estimate; different score population), watchlist rows excluded from fitting (duplicate pair sampling; used for thresholds)",
+ "confusable_pairs_policy": {
+  "policy": "kept",
+  "file": "within_file_train.confusable_pairs.json",
+  "n_flagged_pairs": 6,
+  "n_fit_rows": 2180,
+  "reason": "flagged pairs are plausibly genuine confusable same-session far-field voices (PROGRESS 2026-08-31 resolution); dropping suspected-hard impostors would bias the calibration optimistic; fit-with vs fit-without reported in diagnostics",
+  "effect": {
+   "global": {
+    "coef_keep": {
+     "a": 18.01958258137531,
+     "b": -6.151699939815057
+    },
+    "coef_excl": {
+     "a": 18.505779406923597,
+     "b": -6.264688000574517
+    },
+    "act_cllr_keep": 0.1920317720412225,
+    "act_cllr_excl_fit_eval_on_kept_rows": 0.1921411508668119
+   },
+   "per_enroll_bucket": {
+    "coef_keep": {
+     "a": 18.01958258137531,
+     "b": -6.151699939815057
+    },
+    "coef_excl": {
+     "a": 18.505779406923597,
+     "b": -6.264688000574517
+    },
+    "act_cllr_keep": 0.1835595461769579,
+    "act_cllr_excl_fit_eval_on_kept_rows": 0.18371208697632202
+   }
+  }
+ },
+ "variant_selection": {
+  "rule": "global act_cllr 0.1920 vs per_enroll_bucket 0.1836 (ratio 1.0462); ship the simpler variant when within 10 %",
+  "candidates": {
+   "global": {
+    "act_cllr_pooled": 0.1920317720412225,
+    "act_cllr_e5": 0.24246835898799668,
+    "act_cllr_e10": 0.1893515841656544,
+    "act_cllr_e20": 0.16836964187067682,
+    "act_cllr_e30": 0.14476182981748306
+   },
+   "per_enroll_bucket": {
+    "act_cllr_pooled": 0.1835595461769579,
+    "act_cllr_e5": 0.2293440636276438,
+    "act_cllr_e10": 0.18896659599271784,
+    "act_cllr_e20": 0.16043484248610435,
+    "act_cllr_e30": 0.14012386789895576
+   }
+  },
+  "min_cllr_pooled": 0.19036127124489313,
+  "cv_act_cllr_pooled_5fold_by_group": 0.19357197381626468,
+  "cv_groups": "meeting URI (within-file lists) / speaker id (librispeech)"
+ },
+ "diagnostics_per_list": {
+  "within_file_dev": {
+   "n_rows": 263702,
+   "n_target": 23702,
+   "act_cllr_raw": 0.8037905573837381,
+   "act_cllr_calibrated": 0.05781280299222947,
+   "min_cllr": 0.037019273040034106,
+   "cluster_rows_act_cllr_calibrated_diagnostic": 0.4702206769787393,
+   "cluster_rows_min_cllr_diagnostic": 0.36962376986723067
+  },
+  "within_file_train": {
+   "n_rows": 114019,
+   "n_target": 14775,
+   "act_cllr_raw": 0.9242873107737595,
+   "act_cllr_calibrated": 0.4696981366104086,
+   "min_cllr": 0.4589523174685948,
+   "cluster_rows_act_cllr_calibrated_diagnostic": 0.6111168942444625,
+   "cluster_rows_min_cllr_diagnostic": 0.4632801112850524
+  },
+  "librispeech_anchor": {
+   "n_rows": 10000,
+   "n_target": 5000,
+   "act_cllr_raw": 0.8155240450621184,
+   "act_cllr_calibrated": 0.05943970310797715,
+   "min_cllr": 0.045372199935905626
+  }
+ },
+ "pav_reference": "min_cllr values above are the PAV (optimal monotone) reference; the shipped calibrator is the affine logistic map"
+}
