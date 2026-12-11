@@ -5,6 +5,36 @@
 > Workshop on Audio-Centric AI at AAAI-27. User names and local folders were removed from the experiment records; the
 > paths that remain in them are relative to the research workspace.
 
+## The paper
+
+The paper is in this repository: [`paper.pdf`](paper.pdf).
+
+whisperX with pyannote is a widely used open-source stack for transcripts with speaker labels. The paper makes that
+stack faster without retraining any model:
+
+- **The diarizer** is a fork of pyannote `speaker-diarization-community-1` that reorganises inference and keeps the
+  output. It is 2.60× faster on audio in memory and 11.8× faster on file-path input, with identical output on
+  510 of 510 files from six corpora.
+- **The pipeline** runs batched faster-whisper on clips that cover the whole file and uses Whisper's own word
+  timestamps, so it needs no wav2vec2 alignment pass. On one RTX 5090 it needs 33.7 seconds of compute per audio
+  hour, against 61.2 for whisperX with pyannote community-1 (1.82× faster) and 61.1 with pyannote 3.1.
+- **Accuracy** on far-field Mandarin meetings (AliMeeting, AISHELL-4): cpCER within one point of whisperX, and a
+  speaker-attribution cost that is 21 to 38 % lower.
+- **Speaker identification** is an optional overlay that names enrolled speakers from 20 s of enrolment audio, with
+  no false accept in the tests.
+- A second machine with an RTX PRO 6000 reproduces the speed-ups and the same diarization output.
+
+```bibtex
+@inproceedings{duan2027speeding,
+  title     = {Speeding Up the whisperX and pyannote Stack: Faster Speaker-Attributed Transcription Without Retraining},
+  author    = {Duan, Ningjia and Li, Hengyue and Li, Hengrui and Ding, Wenbo},
+  booktitle = {The Second Workshop on Audio-Centric AI at AAAI-27},
+  year      = {2027}
+}
+```
+
+## The code
+
 Three folders, side by side:
 
 | folder | content |
