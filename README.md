@@ -1,7 +1,9 @@
 # Fast speaker-attributed transcription: pipeline and pyannote community-1 fork
 
-> **Anonymous review copy.** This repository accompanies a paper under double-blind review. User names and local
-> folders were removed from the experiment records; the paths that remain in them are relative to the research workspace.
+> Code and experiment records for the paper **"Speeding Up the whisperX and pyannote Stack: Faster Speaker-Attributed
+> Transcription Without Retraining"** by Ningjia Duan, Hengyue Li, Hengrui Li and Wenbo Ding, accepted at the Second
+> Workshop on Audio-Centric AI at AAAI-27. User names and local folders were removed from the experiment records; the
+> paths that remain in them are relative to the research workspace.
 
 Three folders, side by side:
 
